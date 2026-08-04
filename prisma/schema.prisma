@@ -63,6 +63,7 @@ model favoritStar {
   user      User     @relation(fields: [userId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+   @@unique([starName, userId])
 }
 
 model Notification {
