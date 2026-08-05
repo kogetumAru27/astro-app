@@ -19,7 +19,7 @@ export function FavoriteStar({starName}:favoritestarprops){
     })
     return(
         <div>
-            <button type="button" onClick={() => mutation.mutate(starName)}>⭐お気に入り登録</button>
+            <button type="button" onClick={() => mutation.mutate(starName)} className="border rounded-2xl px-4 py-2 justify-center items-center cursor-pointer hover:bg-yellow-500 hover:text-black transition">⭐お気に入り登録</button>
         </div>
     )
 }

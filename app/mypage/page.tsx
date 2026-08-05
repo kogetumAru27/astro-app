@@ -1,8 +1,6 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { FavoritestarList } from "@/components/FavoriteList";
-import ProfileEdit from "@/components/ProfileEditForm";
-import { Avator } from "@/components/Avatar";
+import { Profilecard } from "@/components/ProfileCard";
 export default async function MyPage() {
   const session = await auth();
   console.log(session);
@@ -11,16 +9,10 @@ export default async function MyPage() {
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 flex flex-col justify-center items-center">
       <h1 className="text-xl font-bold mb-4">マイページ</h1>
-      <p>{session.user.name}</p>
-      <Avator name={session.user.name ?? ""} image={session.user.image ?? null} />
-      <ProfileEdit
-      currentName={session.user.name ?? ""}
-      currentImage={session.user.image ?? ""}
-      />
+      <Profilecard name={session.user.name ?? ""} image={session.user.image ?? null}/>
       <div className="grid grid-cols-3 gap-4">
-       <FavoritestarList />
       </div>
     </div>
   );
