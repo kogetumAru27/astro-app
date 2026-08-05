@@ -1,7 +1,7 @@
 import { parseDec, getHorizon,parseRa } from "@/lib/astoronomy";
 import { getStarInfo } from "@/lib/actions/star";
-import { StarInfo } from "@/components/starinfo";
 import { starNames } from "@/lib/data/stars";
+import { StarTab } from "@/components/monthfilter";
 export default async function StarPage() {
   const starResults = await Promise.all(
     starNames.map(async (star) => {
@@ -19,7 +19,9 @@ export default async function StarPage() {
         jpName: star.jpName,
         azimuth: horizon.azimuth,
         altitude: horizon.altitude,
-        imageUrl:star.imageUrl
+        imageUrl:star.imageUrl,
+        englishname:star.name,
+        months:star.months
       };
     })
   );
@@ -28,16 +30,8 @@ export default async function StarPage() {
   );
 
   return (
-    <div className="grid grid-cols-3 gap-4 p-6">
-      {validStars.map((star) => (
-      <StarInfo
-        key={star.jpName}
-        name={star.jpName}
-        azimuth={star.azimuth}
-        altitude={star.altitude}
-        imageUrl={star.imageUrl}
-      />
-      ))}
+    <div className="grid grid-cols-2 gap-6 max-w-4xl mx-auto py-12 px-6">
+        <StarTab stars={validStars}/>
     </div>
   );
 }
